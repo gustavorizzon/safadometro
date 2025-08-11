@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+	<head lang="pt-br">
+		<meta charset="utf-8">
+		<title>Safadômetro</title>
+		<style>
+			body {background: black url("http://i.imgur.com/KMGDOsX.jpg") no-repeat top center; background-size: cover;}
+			.container {font-family: sans-serif; width: 350px; text-align: center; margin: 2em auto auto auto; padding: 15px; background-color: #ecf0f1; box-shadow: 0px 0px 50px 1px purple; border-radius: 10px; border: 2px solid purple;}
+			.tp {font-size: 24pt; text-shadow: 0px 0px 5px #8e44ad; color: #8e44ad; padding: 10px; margin-bottom: 25px;}
+			.pform {display: inline-block; color: #8e44ad; margin: 5px;}
+			form {margin: 15px auto 10px auto;}
+			input {width: 60px; font-size: 20pt; border: 1px solid #8e44ad; border-radius: 5px; padding: 2px;}
+			form h2 {font-size: 20pt; margin: 5px;}
+			button {cursor: pointer; margin-bottom: 15px; width: 226px; border: 2px solid #8e44ad; background-color: transparent; padding: 5px; font-size: 18pt; border-radius: 5px; color: #8e44ad; transition-duration: .5s;}
+			button:hover {background-color: #8e44ad; color: white;}
+			.result {color: #8e44ad; font-size: 20pt; text-decoration: underline; text-shadow: 0px 0px 3px #8e44ad;}
+			h3 {color: #9b59b6; font-size: 16pt;}
+			hr {margin-top: 20px; margin-bottom: 20px;}
+			#anjo, #safado {color: #2abb67;}
+			footer {padding: 10px; color: #3498db; font-weight: bold;}
+		</style>
+		<script>
+			function somatorio(n) {
+				let s = 0;
+				for (let i = n; i >= 1; i--) {
+					s += i;
+				};
+				return s;
+			}
+			function calc() {
+				let d = parseInt(document.getElementById('sD').value);
+				let m = parseInt(document.getElementById('sM').value);
+				let a = parseInt(document.getElementById('sA').value);
+				if (((d > 0) && (d < 32)) && ((m > 0) && (m < 13)) && ((a >= 0) && (a < 100))) {
+					let safado = parseInt(somatorio(m) + (a / 100) * (50 - d));
+					if (safado > 100) {
+						safado -= 100;
+					}
+					let anjo = 100 - safado;
+					document.getElementById('anjo').innerHTML = anjo + "%";
+					document.getElementById('safado').innerHTML = safado + "%";
+				} else {
+					alert("Preencha os campos com os valores corretos!");
+				}
+			}
+		</script>
+	</head>
+	<body>
+		<div class="container">
+			<h1 class="tp">SAFADÔMETRO</h1>
+			<hr>
+			<form>
+				<div class="pform">
+					<label for="sD"><h2>Dia</h2></label>
+					<input type="number" id="sD" min="1" max="31" placeholder="DD">
+				</div>
+				<div class="pform">
+					<label for="sM"><h2>Mês</h2></label>
+					<input type="number" id="sM" min="1" max="12" placeholder="MM">
+				</div>
+				<div class="pform">
+					<label for="sA"><h2>Ano</h2></label>
+					<input type="number" id="sA" min="0" max="99" placeholder="AA">
+				</div>
+			</form>
+			<button onclick="calc()">Calcular</button>
+			<hr>
+			<h2 class="result">RESULTADO</h2>
+			<h3><span id="anjo">0%</span> Anjo Perfeito...</h3>
+			<h3>Mas aquele <span id="safado">0%</span> é Vagabundo &#9835;</h3>
+			<hr>
+			<footer>Developed by Gustavo Rizzon</footer>
+		</div>
+	</body>
+</html>
